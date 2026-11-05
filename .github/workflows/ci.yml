@@ -30,6 +30,9 @@ jobs:
         run: command -v wasm-bindgen || cargo install wasm-bindgen-cli --version 0.2.100 --locked
       - run: npm ci
       - run: npm run build
+      # Tipos estrictos (tsc --noEmit). Después del build: src/ importa el pegamento de
+      # wasm-bindgen, y sus tipos (build/opaque.d.ts) salen de ese paso.
+      - run: npm run type-check
       - run: cat build/wasm.sha256
       - run: npm test
       - run: npm run test:vectors

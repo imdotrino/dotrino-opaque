@@ -43,7 +43,7 @@ const artifact = join(wasmDir, 'target', 'wasm32-unknown-unknown', 'release', 'd
 
 rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
-execFileSync('wasm-bindgen', ['--target', 'web', '--no-typescript', '--out-dir', out, '--out-name', 'opaque', artifact], { stdio: 'inherit' })
+execFileSync('wasm-bindgen', ['--target', 'web', '--out-dir', out, '--out-name', 'opaque', artifact], { stdio: 'inherit' })
 
 const wasm = readFileSync(join(out, 'opaque_bg.wasm'))
 const sha = createHash('sha256').update(wasm).digest('hex')

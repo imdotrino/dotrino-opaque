@@ -39,6 +39,9 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+      # Tipos estrictos (tsc --noEmit). Después del build: src/ importa el pegamento de
+      # wasm-bindgen, y sus tipos (build/opaque.d.ts) salen de ese paso.
+      - run: npm run type-check
 
       # LAS PRUEBAS ANTES DE PUBLICAR, las dos: la API y los vectores del RFC.
       - run: npm test
