@@ -41,5 +41,10 @@
   "devDependencies": {
     "@types/node": "^22.20.1",
     "typescript": "^5.9.3"
+  },
+  "dotrino": {
+    "release": {
+      "check": "{ command -v rustup >/dev/null || curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none; } && export PATH=$HOME/.cargo/bin:$PATH && (cd wasm && rustup show active-toolchain || rustup toolchain install) && cargo install wasm-bindgen-cli --version 0.2.100 --locked && npm ci && npm run build && npm run type-check && npm test && npx --yes @dotrino/roadmap@latest check && npm run test:vectors"
+    }
   }
 }

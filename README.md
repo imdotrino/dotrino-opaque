@@ -90,8 +90,11 @@ este fuente.
 `test/fixtures/v1.json` es un registro guardado con la 0.1.0. **Toda compilación posterior
 tiene que abrirlo**: un registro que deja de abrir deja a alguien sin entrar.
 
-Se publica **desde CI** con un tag `vX.Y.Z` (`.github/workflows/release.yml`), con el SBOM, la
-procedencia y la huella del WASM en la release. Nunca `npm publish` a mano.
+Se publica **desde la forja** con un tag `vX.Y.Z` (`dotrino-forge/ci/release.sh`, con el check
+de `dotrino.release` en `package.json`): compila el WASM, pasa las pruebas y los vectores, firma
+el paquete y el SBOM con la llave de la forja y lo deja en el espejo. npm es una copia que reenvía
+`.github/workflows/release.yml`. La huella del WASM va dentro del paquete (`build/wasm.sha256`).
+Nunca `npm publish` a mano.
 
 ## Documentación de uso
 
